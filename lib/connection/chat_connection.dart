@@ -102,16 +102,16 @@ class ChatConnection {
     if(ChatConnection.sendActionBonus != null) {
       ChatConnection.sendActionBonus!(json);
     }
+    
+    // Update last message to pubd.site first
+    if(user?.data?.accountId != null) {
+      updateLastMessage(user!.data!.accountId!, messageText);
+    }
+    
     ResponseData responseData = await connection.post('room/$id/message', json);
     if(responseData.isSuccess) {
       streamSocket.sendMessage(messageText, id);
       String? messageId = responseData.data['post']['_id'];
-      
-      // Update last message to pubd.site
-      if(messageId != null && user?.data?.accountId != null) {
-        await updateLastMessage(user!.data!.accountId!, messageText);
-      }
-      
       return messageId;
     }
     return null;

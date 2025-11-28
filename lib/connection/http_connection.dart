@@ -4,7 +4,7 @@ import 'package:pubd_chat/connection/chat_connection.dart';
 import 'package:http/http.dart' as http;
 
 class HTTPConnection {
-  static String domain = 'http://14.225.192.203';
+  static String domain = 'http://34.67.125.213:3000/';
   static String mainDomain = 'https://pubd.site/';
   Future<ResponseData> upload(String path, File file) async {
     final uri = Uri.parse('$mainDomain$path');
