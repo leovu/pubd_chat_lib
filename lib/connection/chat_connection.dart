@@ -105,7 +105,7 @@ class ChatConnection {
     
     // Update last message to pubd.site first
     if(user?.data?.accountId != null) {
-      updateLastMessage(user!.data!.accountId!, messageText);
+      await updateLastMessage(user!.data!.accountId!, messageText);
     }
     
     ResponseData responseData = await connection.post('room/$id/message', json);

@@ -57,7 +57,7 @@ class _MyAppState extends State<MyApp> {
                         const Locale('vi', 'VN'), {
                           "data":data
                         },
-                        domain: 'http://14.225.192.203/',
+                        domain: 'http://34.67.125.213:3000/',
                         mainDomain: 'https://pubd.site/',
                         isShowEmoji: true,
                         isShowSendImage: false,
